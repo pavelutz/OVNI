@@ -1,14 +1,19 @@
 {
-  "name": "OVNI",
+  "name": "ovni",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "build": "tsc"
+    "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\"",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=backend"
   },
-  "dependencies": {},
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "concurrently": "^9.2.0"
   },
-  "private": true
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }
